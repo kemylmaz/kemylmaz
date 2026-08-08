@@ -22,10 +22,10 @@ The other half of my time goes to design and storytelling: UI/UX for social-impa
 
 ### Currently
 
-- 🎮 Building **Brewbook** at Poppanda Interactive — solo, in Unity
+- 🎮 Building mobile - web incramental type games at Poppanda Interactive — solo, in Unity
 - 💼 Game developer intern at **CNS Games**
 - 🌐 Core team member & social media coordinator at **GDG on Campus Bandırma**
-- 🎬 Producing gaming-industry content as [**@KEMORIGINAL**](https://www.youtube.com/@KEMORIGINAL)
+- 🎬 Producing gaming-industry content as [**@KEM**](https://www.youtube.com/@Kemlimo)
 
 ### Projects
 
