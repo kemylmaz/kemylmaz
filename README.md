@@ -1,7 +1,7 @@
 <h1 align="center">Kemal Yılmaz</h1>
 
 <p align="center">
-  Game Developer Intern @ CNS Games · Founder of <strong>Poppanda Interactive</strong> · MIS Student<br/>
+  Game Developer @ CNS Games · Founder of <strong>Poppanda Interactive</strong> · MIS Student<br/>
   <sub>Bursa, Türkiye</sub>
 </p>
 
@@ -16,34 +16,27 @@
 
 I build games and interactive products, then tell stories about how games work.
 
-I'm a fourth-year Management Information Systems student, a game developer intern at **CNS Games**, and the founder of **Poppanda Interactive**. My current work spans Unity/C# tycoon prototypes for mobile and web playables, **BrewBook** as a PC/Steam-targeted cozy café sim, and **FullFilled / Minibus Tycoon** as a 3D browser game built with a modern web and .NET stack.
+I'm a fourth-year Management Information Systems student, a game developer  at **CNS Games**, and the founder of **Poppanda Interactive**. My current work spans Unity/C# tycoon prototypes for mobile and web playables.
 
 I also work across UI/UX, prototyping, art direction, and content production. My gaming-industry YouTube channel has grown to **3,000+ subscribers and 500,000+ views**.
 
 ### Currently
 
-- 🍵 Building **BrewBook**, a PC/Steam-targeted cozy café management sim
-- 🏰 Developing **Mayor of Medieval** and 🌯 **Shawarma Tycoon** in Unity/C#
-- 🚐 Co-developing **FullFilled / Minibus Tycoon: All Aboard** with Next.js, Three.js, and ASP.NET Core
+- 🍵 Building hypercasual games on Unity with C#
 - 💼 Working as a game developer intern at **CNS Games**
-- 🌐 Supporting **GDG on Campus Bandırma** as a core team member and social media coordinator
-- 🎬 Producing gaming-industry content as [**@KEM**](https://www.youtube.com/@kemlimo)
+- 🎬 Producing gaming-industry content as [**@Kemlimo**](https://www.youtube.com/@kemlimo)
 
 ### Selected projects
-
-**🍵 BrewBook** — *PC/Steam-targeted cozy café sim · Unity/C# · in development*
-
-A narrative café-management game built around day and chapter progression, drink quality, recipe memories, upgrades, and a keepsake portrait system planned for memorable customers. I handle game design, systems development, UI/UX, and art direction.
 
 **🏰 Mayor of Medieval** — *Village production tycoon · Unity/C# · WebGL / YouTube Playables prototype*
 
 A compact harvest-to-production loop with workers, building progression, quests, saves, prestige, and host integration for web-playable sessions.
 
-**🌯 Shawarma Tycoon** — *Mobile-first restaurant tycoon · Unity/C# · prototype*
+**🌯 Doner Legacy** — *Mobile-first restaurant tycoon · Unity/C# · prototype*
 
 Restaurant production chains, customer and takeaway flow, combos, rush hours, staff automation, upgrades, offline income, and touch-first controls.
 
-**🚐 FullFilled / Minibus Tycoon: All Aboard** — *3D browser tycoon · Next.js / React Three Fiber / ASP.NET Core*
+**🚐 Minibus Tycoon: All Aboard** — *3D browser tycoon · Next.js / React Three Fiber / ASP.NET Core*
 
 A collaborative city and route-management game covering passenger decisions, manual driving and fare handling, progression, idle income, and persistent saves.
 
