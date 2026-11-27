@@ -145,82 +145,146 @@ def build_header(theme):
 
 # --------------------------------------------------------------------- work
 
-def art(name, crop, box):
-    im = Image.open(HERE / "covers" / name).convert("RGBA")
+def art(name, box_w, box_h, crop=None):
+    """Cover image fitted to box_w x box_h (cropped to that ratio), as a data URI."""
+    im = Image.open(HERE / "covers" / name).convert("RGB")
     if crop:
         im = im.crop(crop)
     w, h = im.size
-    side = min(w, h)
-    im = im.crop(((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2)).resize((box * 2, box * 2), Image.LANCZOS)
-    base = Image.new("RGBA", im.size, (255, 255, 255, 255))
-    base.alpha_composite(im)
+    ratio = box_w / box_h
+    if w / h > ratio:
+        nw = round(h * ratio)
+        im = im.crop(((w - nw) // 2, 0, (w + nw) // 2, h))
+    else:
+        nh = round(w / ratio)
+        im = im.crop((0, (h - nh) // 2, w, (h + nh) // 2))
+    scale = min(2, im.size[0] / box_w)  # never upscale past the source
+    im = im.resize((round(box_w * max(scale, 1)), round(box_h * max(scale, 1))), Image.LANCZOS)
     buf = io.BytesIO()
-    base.convert("RGB").save(buf, "WEBP", quality=82, method=6)
+    im.save(buf, "WEBP", quality=84, method=6)
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+# Material Icons "volunteer_activism" (round), Apache License 2.0
+HEART_HAND = ("M3 11c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2s2-.9 2-2v-7c0-1.1-.9-2-2-2zm7-5.7C10 3.45 11.45 2 13.3 2c1.04 0 "
+              "2.05.49 2.7 1.25.65-.76 1.66-1.25 2.7-1.25C20.55 2 22 3.45 22 5.3c0 2.1-2.5 4.51-5.33 7.09a1 1 0 0 1-1.35 "
+              "0C12.5 9.81 10 7.4 10 5.3M19.99 17h-6.83a.96.96 0 0 1-.33-.06l-1.47-.51a.49.49 0 0 1-.3-.63c.09-.26.38-.4"
+              ".64-.3l1.12.43c.11.04.24.07.36.07h2.63c.65 0 1.18-.53 1.18-1.18 0-.49-.31-.93-.77-1.11L9.3 11.13c-.22-.09"
+              "-.46-.13-.7-.13H7v9.02l6.37 1.81c.41.12.85.1 1.25-.05L22 19c0-1.11-.9-2-2.01-2z")
+
+
+def yanindayim_logo(x, y, a):
+    """The app's onboarding logo, redrawn from lib/features/onboarding/mode_selection_screen.dart."""
+    k = a / 260  # the app draws it in a 340pt stack; the outer rings run off the tile like on the phone
+    cx, cy = x + a / 2, y + a / 2
+    icon = 108 * 0.85 * k
+    return (
+        f'<defs><linearGradient id="ybg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD896"/>'
+        f'<stop offset=".5" stop-color="#5DCB7E"/><stop offset="1" stop-color="#42B468"/></linearGradient>'
+        f'<linearGradient id="ydisc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F5944"/>'
+        f'<stop offset="1" stop-color="#063226"/></linearGradient></defs>'
+        f'<clipPath id="ytile"><rect x="{x}" y="{y}" width="{a}" height="{a}"/></clipPath>'
+        f'<g clip-path="url(#ytile)"><rect x="{x}" y="{y}" width="{a}" height="{a}" fill="url(#ybg)"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{170 * k:.1f}" fill="#fff" fill-opacity=".18"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{135 * k:.1f}" fill="#fff" fill-opacity=".32"/>'
+        f'<circle cx="{cx}" cy="{cy + 7 * k:.1f}" r="{105 * k:.1f}" fill="#063226" fill-opacity=".25"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{105 * k:.1f}" fill="url(#ydisc)" stroke="#fff" stroke-opacity=".25" stroke-width="{2.5 * k:.2f}"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{108 * 1.18 / 2 * k:.1f}" fill="#fff" fill-opacity=".15"/>'
+        f'<g transform="translate({cx - icon / 2:.2f},{cy - icon / 2:.2f}) scale({icon / 24:.4f})">'
+        f'<path fill="#fff" d="{HEART_HAND}"/></g></g>'
+    )
+
+
+# "wide" cards show the full store art across the top; the others use a square tile.
 WORK = [
-    dict(slug="xenfonia", title="Xen'Fonia",
-         text="Path of Fortune: a trading and deckbuilding roguelite across nine kingdoms. I work on it at CNS Games.",
-         meta="CNS Games · Unity, C#", cta="Wishlist on Steam →", art=("xf-ss2.jpg", (480, 140, 1440, 1080))),
-    dict(slug="candy-a-holic", title="Candy-a-Holic",
+    dict(slug="xenfonia", title="Xen'Fonia: Path of Fortune", wide=True,
+         text="A trading and deckbuilding roguelite across nine kingdoms. I work on it at CNS Games.",
+         meta="CNS Games · Unity, C#", cta="Wishlist on Steam →", art="xenfonia-header.jpg"),
+    dict(slug="candy-a-holic", title="Candy-a-Holic", wide=True,
          text="Survivors-style expeditions feed a cozy candy shop. My own PC game, demo in February 2027.",
-         meta="Poppanda · Unity, C#", cta="poppanda.net →", art=("candy-cover.webp", (1140, 20, 1833, 713))),
+         meta="Poppanda · Unity, C#", cta="poppanda.net →", art="candy-cover.webp"),
     dict(slug="yanindayim", title="Yanındayım",
          text="An earthquake-response app that keeps working with no network: BLE beacons and on-device AI triage.",
-         meta="AppJam 2026 · Flutter", cta="Source →", art=("yanindayim-icon.png", (380, 300, 1220, 1140))),
+         meta="AppJam 2026 · Flutter", cta="Source →", art=yanindayim_logo),
     dict(slug="pattern-rescue", title="Pattern Rescue",
          text="Wash a path through the dust and walk it once. Every level is solver-checked for one or two routes.",
-         meta="Poppanda · Unity, C#", cta="Play →", art=("pattern-rescue-icon-v2.webp", None)),
+         meta="Poppanda · Unity, C#", cta="Play →", art="pattern-rescue-icon-v2.webp"),
     dict(slug="wash-and-roll", title="Wash & Roll",
          text="Scrub a rug until the pattern shows, then dry it, roll it and hand it over.",
-         meta="Poppanda · Three.js", cta="Play →", art=("wash-and-roll-icon-v2.webp", None)),
+         meta="Poppanda · Three.js", cta="Play →", art="wash-and-roll-icon-v2.webp"),
     dict(slug="minibus-match", title="Minibus Match",
          text="Read the seat order and park whoever doesn't fit. Bots play every level before it ships.",
-         meta="Poppanda · Unity, C#", cta="Play →", art=("minibus-match-icon.webp", None)),
+         meta="Poppanda · Unity, C#", cta="Play →", art="minibus-match-icon.webp"),
 ]
 
+W, P = 600, 24
+TITLE, BODY, LEAD = 34, 21, 28
 
-def build_card(c, theme, cache={}):
+
+def place_art(s, c, x, y, w, h):
+    if callable(c["art"]):
+        s.body.append(c["art"](x, y, w))
+    else:
+        s.body.append(f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" '
+                      f'href="{art(c["art"], w, h)}"/>')
+
+
+def footer(s, c, t, rule):
+    s.line(P, rule + .5, W - P, rule + .5, t["line"])
+    s.text(P, rule + 38, c["meta"], "sans", 19, t["muted"])
+    s.text(W - P, rule + 38, c["cta"], "sans", 19, t["accent"], "end")
+
+
+def build_wide(c, theme, body_lines):
     t = THEMES[theme]
-    W, A, P = 600, 168, 24
+    iw = W - 2 * P
+    ih = round(iw * 215 / 460)  # Steam header ratio; both covers use it
+    y_title = P + ih + 26 + TITLE
+    rule = y_title + 14 + body_lines * LEAD
+    H = rule + 58
+    s = Svg(W, H, f'{c["title"]}. {c["text"]}')
+    s.body.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{t["line"]}"/>')
+    place_art(s, c, P, P, iw, ih)
+    s.text(P, y_title, c["title"], "bold", TITLE, t["fg"], tracking=-0.5)
+    y = y_title + 8 + LEAD
+    for ln in wrap(c["text"], "sans", BODY, iw):
+        s.text(P, y, ln, "sans", BODY, t["muted"])
+        y += LEAD
+    footer(s, c, t, rule)
+    s.save(f"card-{c['slug']}-{theme}.svg")
+
+
+def build_square(c, theme):
+    t = THEMES[theme]
+    A = 168
     rule = P + A + P
     H = rule + 58
     s = Svg(W, H, f'{c["title"]}. {c["text"]}')
     s.body.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{t["line"]}"/>')
-
-    key = c["art"][0]
-    if key not in cache:
-        cache[key] = art(*c["art"], A)
-    s.body.append(f'<image x="{P}" y="{P}" width="{A}" height="{A}" href="{cache[key]}"/>')
-
+    place_art(s, c, P, P, A, A)
     tx = P + A + 24
     maxw = W - P - tx
-    size = 34
-    title = wrap(c["title"], "bold", size, maxw)
-    if len(title) > 1:
-        size = 30
-        title = wrap(c["title"], "bold", size, maxw)
     y = P + 30
-    for ln in title:
-        s.text(tx, y, ln, "bold", size, t["fg"], tracking=-0.5)
-        y += size + 4
+    for ln in wrap(c["title"], "bold", TITLE, maxw):
+        s.text(tx, y, ln, "bold", TITLE, t["fg"], tracking=-0.5)
+        y += TITLE + 4
     y += 8
-    for ln in wrap(c["text"], "sans", 21, maxw):
-        s.text(tx, y, ln, "sans", 21, t["muted"])
-        y += 28
+    for ln in wrap(c["text"], "sans", BODY, maxw):
+        s.text(tx, y, ln, "sans", BODY, t["muted"])
+        y += LEAD
     if y - 20 > P + A:
         print(f"  ! text runs past the image on {c['slug']}")
-
-    s.line(P, rule + .5, W - P, rule + .5, t["line"])
-    s.text(P, rule + 38, c["meta"], "sans", 19, t["muted"])
-    s.text(W - P, rule + 38, c["cta"], "sans", 19, t["accent"], "end")
+    footer(s, c, t, rule)
     s.save(f"card-{c['slug']}-{theme}.svg")
 
 
 if __name__ == "__main__":
     print("Building profile assets:")
+    wide_lines = max(len(wrap(c["text"], "sans", BODY, W - 2 * P)) for c in WORK if c.get("wide"))
     for theme in THEMES:
         build_header(theme)
         for c in WORK:
-            build_card(c, theme)
+            if c.get("wide"):
+                build_wide(c, theme, wide_lines)
+            else:
+                build_square(c, theme)
