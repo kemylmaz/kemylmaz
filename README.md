@@ -1,74 +1,43 @@
-<h1 align="center">Kemal Yılmaz</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+  <img src="assets/header-light.svg" width="100%" alt="Kemal Yılmaz. Games, systems, interfaces. Game developer at CNS Games, founder of Poppanda Interactive, MIS student at Bandırma Onyedi Eylül University." />
+</picture>
 
-<p align="center">
-  Game Developer @ CNS Games · Founder of <strong>Poppanda Interactive</strong> · MIS Student<br/>
-  <sub>Bursa, Türkiye</sub>
-</p>
+<br/><br/>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/kemal-yilmaz-6040bb225/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://www.youtube.com/@kemlimo"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"/></a>
-  <a href="https://x.com/yilmazkikemal"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X"/></a>
-  <a href="mailto:kemylmaz@outlook.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
-</p>
+I make games. At CNS Games I work on *Xen'Fonia: Path of Fortune*, a trading and deckbuilding roguelite coming to Steam. Under Poppanda Interactive I make my own: *Candy-a-Holic*, with a demo planned for Steam Next Fest in February 2027, and a run of small games you can play in the browser.
 
----
+I'm finishing a degree in Management Information Systems at Bandırma Onyedi Eylül University (2027), and I make videos about the games industry on YouTube.
 
-I build games and interactive products, then tell stories about how games work.
+**[CV (PDF)](Kemal_Yilmaz_CV.pdf)** &nbsp;·&nbsp; [poppanda.net](https://www.poppanda.net/) &nbsp;·&nbsp; [Steam](https://store.steampowered.com/app/5265450/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/kemal-yilmaz-6040bb225/) &nbsp;·&nbsp; [YouTube](https://www.youtube.com/@kemlimo) &nbsp;·&nbsp; [X](https://x.com/yilmazkikemal) &nbsp;·&nbsp; [kem@poppanda.net](mailto:kem@poppanda.net)
 
-I'm a fourth-year Management Information Systems student, a game developer  at **CNS Games**, and the founder of **Poppanda Interactive**. My current work spans Unity/C# tycoon prototypes for mobile and web playables.
+<br/>
 
-I also work across UI/UX, prototyping, art direction, and content production. My gaming-industry YouTube channel has grown to **3,000+ subscribers and 500,000+ views**.
+## Work
 
-### Currently
+<a href="https://store.steampowered.com/app/5265450/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-xenfonia-dark.svg" /><img src="assets/card-xenfonia-light.svg" width="49%" alt="Xen'Fonia: Path of Fortune, CNS Games. Trading and deckbuilding roguelite on Steam." /></picture></a> <a href="https://www.poppanda.net/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-candy-a-holic-dark.svg" /><img src="assets/card-candy-a-holic-light.svg" width="49%" alt="Candy-a-Holic, Poppanda. Survivors-style expeditions feed a cozy candy shop. Unity, C#, demo February 2027." /></picture></a>
+<a href="https://github.com/kemylmaz/Yanindayim"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-yanindayim-dark.svg" /><img src="assets/card-yanindayim-light.svg" width="49%" alt="Yanındayım, AppJam 2026. Earthquake-response app that works offline. Flutter, open source." /></picture></a> <a href="https://www.poppanda.net/play/pattern-rescue/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pattern-rescue-dark.svg" /><img src="assets/card-pattern-rescue-light.svg" width="49%" alt="Pattern Rescue, Poppanda. Path-washing puzzle, thirty solver-checked levels. Playable on the web." /></picture></a>
+<a href="https://wash-and-roll.poppanda.net/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-wash-and-roll-dark.svg" /><img src="assets/card-wash-and-roll-light.svg" width="49%" alt="Wash and Roll, Poppanda. Rug-cleaning game in the browser. Three.js, TypeScript." /></picture></a> <a href="https://www.poppanda.net/play/minibus-match/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-minibus-match-dark.svg" /><img src="assets/card-minibus-match-light.svg" width="49%" alt="Minibus Match, Poppanda. Mobile puzzle with bot-tested levels. Playable on the web." /></picture></a>
 
-- 🍵 Building hypercasual games on Unity with C#
-- 💼 Working as a game developer intern at **CNS Games**
-- 🎬 Producing gaming-industry content as [**@Kemlimo**](https://www.youtube.com/@kemlimo)
+<br/>
 
-### Selected projects
+## Recognition
 
-**🏰 Mayor of Medieval** — *Village production tycoon · Unity/C# · WebGL / YouTube Playables prototype*
+**1st place**, Turkish Cargo Fly Up 3 inter-university ideathon, November 2026. Three-day air-cargo case; I led the modelling and code.
 
-A compact harvest-to-production loop with workers, building progression, quests, saves, prestige, and host integration for web-playable sessions.
+**3rd place**, AppJam hackathon, December 2025, with *LovHealth*, a heart-attack alert app. I did the UI/UX and prototype.
 
-**🌯 Doner Legacy** — *Mobile-first restaurant tycoon · Unity/C# · prototype*
+## Experience
 
-Restaurant production chains, customer and takeaway flow, combos, rush hours, staff automation, upgrades, offline income, and touch-first controls.
+Game developer, CNS Games &nbsp;—&nbsp; 2026 to now<br/>
+Game developer intern, CNS Games &nbsp;—&nbsp; 2026<br/>
+Founder, Poppanda Interactive &nbsp;—&nbsp; 2026 to now<br/>
+Kemlimo on YouTube, 3,000+ subscribers &nbsp;—&nbsp; 2023 to now<br/>
+Core team, GDG on Campus Bandırma &nbsp;—&nbsp; 2025<br/>
+Crew lead, Work & Travel, York Beach, Maine &nbsp;—&nbsp; 2024 and 2025<br/>
+B.Sc. Management Information Systems, Bandırma Onyedi Eylül University &nbsp;—&nbsp; 2023 to 2027
 
-**🚐 Minibus Tycoon: All Aboard** — *3D browser tycoon · Next.js / React Three Fiber / ASP.NET Core*
+## Tools
 
-A collaborative city and route-management game covering passenger decisions, manual driving and fare handling, progression, idle income, and persistent saves.
-
-**🚨 [Yanındayım](https://github.com/kemylmaz/Yanindayim)** — *Offline-first disaster response app · Flutter*
-
-BLE peer-to-peer distress beacons, on-device AI triage, offline assembly areas, and an SOS health card designed for the first hours after a major earthquake. I worked on UI/UX and the AI triage system.
-
-**❤️ LovHealth** — *Health-tech mobile app · AppJam 3rd place*
-
-Uses phone and smartwatch signals to identify heart-attack risk and alert nearby responders and emergency services. I contributed to ideation, UI/UX, prototyping, and the pitch.
-
-**⚙️ [OptiForge](https://github.com/kemylmaz/OptiForge-Final)** — *Generative design and topology-optimization platform*
-
-A browser-based engineering prototype for exploring automotive component optimization, with interactive 3D visualization and export workflows.
-
-### Toolbox
-
-![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-E87D0D?style=flat-square&logo=blender&logoColor=white)
-![Adobe](https://img.shields.io/badge/Adobe_CC-FF0000?style=flat-square&logo=adobe&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
-### Beyond the editor
-
-Turkish (native), English (professional), Spanish (beginner). My professional English grew through two Work & Travel seasons in Maine, where I worked as a crew lead. Outside the editor: aviation, fitness, football, and game-industry storytelling.
-
-<p align="center"><sub>Open to collaboration on games, product design, and interactive systems.</sub></p>
+Unity, C#, TypeScript, Three.js, Flutter, Python, SQL, PHP, Blender, Adobe Creative Cloud.<br/>
+Turkish (native), English (professional), Spanish (beginner).
