@@ -202,7 +202,7 @@ WORK = [
          meta="CNS Games · Unity, C#", cta="Wishlist on Steam →", art="xenfonia-header.jpg"),
     dict(slug="candy-a-holic", title="Candy-a-Holic", wide=True,
          text="Survivors-style expeditions feed a cozy candy shop. My own PC game, demo in February 2027.",
-         meta="Poppanda · Unity, C#", cta="poppanda.net →", art="candy-cover.webp"),
+         meta="Poppanda · Unity, C#", cta="Wishlist on Steam →", art="candy-cover.webp"),
     dict(slug="yanindayim", title="Yanındayım",
          text="An earthquake-response app that keeps working with no network: BLE beacons and on-device AI triage.",
          meta="AppJam 2026 · Flutter", cta="Source →", art=yanindayim_logo),
