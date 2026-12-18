@@ -200,7 +200,7 @@ WORK = [
     dict(slug="xenfonia", title="Xen'Fonia: Path of Fortune", wide=True,
          text="A trading and deckbuilding roguelite across nine kingdoms. I work on it at CNS Games.",
          meta="CNS Games · Unity, C#", cta="Wishlist on Steam →", art="xenfonia-header.jpg"),
-    dict(slug="candy-a-holic", title="Candy-a-Holic", wide=True,
+    dict(slug="candy-a-holic-steam", title="Candy-a-Holic", wide=True,
          text="Survivors-style expeditions feed a cozy candy shop. My own PC game, demo in February 2027.",
          meta="Poppanda · Unity, C#", cta="Wishlist on Steam →", art="candy-cover.webp"),
     dict(slug="yanindayim", title="Yanındayım",
